@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Distributed File Storage</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header>
+    <h1>Distributed file storage system</h1>
+    <p>AI-powered campus-style fault tolerance demo &middot; chunked, replicated, self-healing</p>
+  </header>
+
+  <main>
+    <section>
+      <div class="section-head">
+        <div>
+          <h2>Storage nodes</h2>
+          <p class="section-sub">Each node is a simulated storage node backed by its own bucket.</p>
+        </div>
+        <button id="health-check-btn" class="btn btn-primary">Run health check</button>
+      </div>
+      <div id="nodes-grid"></div>
+      <p id="health-check-status" class="status-text"></p>
+    </section>
+
+    <section>
+      <h2>Upload a file</h2>
+      <p class="section-sub">The file is split into chunks, checksummed, and written to 2 of 3 nodes.</p>
+      <div class="upload-row">
+        <input type="file" id="file-input" />
+        <button id="upload-btn" class="btn btn-primary">Upload</button>
+      </div>
+      <div id="progress-wrap" hidden>
+        <div id="progress-bar"></div>
+      </div>
+      <p id="upload-status" class="status-text"></p>
+    </section>
+
+    <section>
+      <h2>Files</h2>
+      <p class="section-sub">Download reconstructs the file from healthy replicas and verifies each chunk's checksum.</p>
+      <table>
+        <thead>
+          <tr>
+            <th>Filename</th>
+            <th>Size</th>
+            <th>Status</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody id="files-body">
+          <tr><td colspan="4" class="muted">Loading...</td></tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+
+  <footer>Distributed file storage system with fault tolerance &middot; final year project</footer>
+
+  <script src="https://unpkg.com/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

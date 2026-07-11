@@ -1,0 +1,12 @@
+{
+  "name": "distributed-file-storage-local",
+  "private": true,
+  "scripts": {
+    "serve": "npx http-server frontend -p 5173 -c-1",
+    "start": "npm run serve",
+    "serve:live": "npx live-server frontend --port=5501 --no-browser",
+    "supabase:start": "supabase start",
+    "supabase:login": "supabase login",
+    "functions:deploy": "supabase functions deploy"
+  }
+}

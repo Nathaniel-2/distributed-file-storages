@@ -1,0 +1,15 @@
+{
+  "version": 2,
+  "name": "distributed-file-storage-frontend",
+  "builds": [
+    { "src": "frontend/**/*", "use": "@vercel/static" }
+  ],
+  "env": {
+    "SUPABASE_URL": "@SUPABASE_URL",
+    "SUPABASE_ANON_KEY": "@SUPABASE_ANON_KEY",
+    "FUNCTIONS_BASE": "@FUNCTIONS_BASE"
+  },
+  "routes": [
+    { "src": "/(.*)", "dest": "/frontend/$1" }
+  ]
+}
